@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="HelloMauiApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:HelloMauiApp"
+    Title="HelloMauiApp"
+    Shell.NavBarHasShadow="True">
+
+    <!-- Pages -->
+    <ShellContent Route="ComplaintListPage"
+                  ContentTemplate="{DataTemplate local:ComplaintListPage}" />
+
+    <TabBar Route="MainPage">
+        <ShellContent
+            Icon="dotnet_bot.png"
+            Title="Complaints"
+            ContentTemplate="{DataTemplate local:MainPage}" />
+
+        <ShellContent
+            Icon="dotnet_bot.png"
+            Title="Dashboard"
+            ContentTemplate="{DataTemplate local:DashboardPage}" />
+
+        <ShellContent
+            Icon="dotnet_bot.png"
+            Title="Features"
+            ContentTemplate="{DataTemplate local:FeaturesPage}" />
+    </TabBar>
+</Shell>
