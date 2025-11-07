@@ -6,72 +6,90 @@
     BackgroundColor="#F5F5F5"
     Title="Complaints">
 
-    <VerticalStackLayout Padding="20" Spacing="15">
+    <Grid>
+
+        <VerticalStackLayout Padding="20" Spacing="15">
         <Label x:Name="WelcomeLabel"
                Text="Welcome!"
                FontSize="24"
                HorizontalOptions="Center" />
 
-        <CollectionView ItemsSource="{Binding StatusList}">
+            <CollectionView ItemsSource="{Binding StatusList}">
 
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Vertical" ItemSpacing="15" />
-            </CollectionView.ItemsLayout>
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Frame x:Name="CardFrame"
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="15" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame x:Name="CardFrame"
                            CornerRadius="10"
                            HasShadow="True">
-                        <Frame.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnCardTapped" />
-                        </Frame.GestureRecognizers>
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCardTapped" />
+                            </Frame.GestureRecognizers>
 
-                        <Grid   Padding="12"
+                            <Grid   Padding="12"
                                     ColumnDefinitions="Auto,*,Auto"
                                     BackgroundColor="Transparent"
                                     VerticalOptions="FillAndExpand"
                                     HorizontalOptions="FillAndExpand">
 
-                            <Frame WidthRequest="36"
+                                <Frame WidthRequest="36"
                                    HeightRequest="36"
                                    CornerRadius="18"
                                    BackgroundColor="{Binding StatusColor}"
                                    VerticalOptions="Center"
                                    HorizontalOptions="Center">
-                                <Image Source="check.png"
+                                    <Image Source="check.png"
                                        HeightRequest="20"
                                        WidthRequest="20"
                                        VerticalOptions="Center"
                                        HorizontalOptions="Center"/>
-                            </Frame>
+                                </Frame>
 
-                            <VerticalStackLayout Grid.Column="1"
+                                <VerticalStackLayout Grid.Column="1"
                                                  Padding="10,0"
                                                  VerticalOptions="Center"
                                                  HorizontalOptions="StartAndExpand">
-                                <Label Text="{Binding StatusName}"
+                                    <Label Text="{Binding StatusName}"
                                        FontAttributes="Bold"
                                        FontSize="16"
                                        TextColor="#333" />
-                                <Label Text="{Binding UnReadCount, StringFormat='{0} Unread'}"
+                                    <Label Text="{Binding UnReadCount, StringFormat='{0} Unread'}"
                                        FontSize="13"
                                        TextColor="#777" />
-                            </VerticalStackLayout>
+                                </VerticalStackLayout>
 
-                            <!-- Right Count -->
-                            <Label Grid.Column="2"
+                                <!-- Right Count -->
+                                <Label Grid.Column="2"
                                    Text="{Binding Count}"
                                    FontAttributes="Bold"
                                    FontSize="16"
                                    VerticalOptions="Center"
                                    HorizontalOptions="End"
                                    TextColor="#000"/>
-                        </Grid>
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
 
+        <!-- Loader Overlay -->
+        <Grid x:Name="LoaderOverlay"
+              BackgroundColor="#80000000"
+              IsVisible="False"
+              VerticalOptions="Fill"
+              HorizontalOptions="Fill">
 
-    </VerticalStackLayout>
+            <ActivityIndicator
+                IsRunning="True"
+                Color="#76B82A"
+                WidthRequest="60"
+                HeightRequest="60"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+
+        </Grid>
+    </Grid>
 </ContentPage>

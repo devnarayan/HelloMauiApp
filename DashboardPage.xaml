@@ -10,5 +10,22 @@
             Source="https://opssite.workpulse.com/content/html/apps/complaint/android/releases.html"
             HorizontalOptions="FillAndExpand"
             VerticalOptions="FillAndExpand" />
+
+        <!-- Loader Overlay -->
+        <Grid x:Name="LoaderOverlay"
+              BackgroundColor="#80000000"
+              IsVisible="False"
+              VerticalOptions="Fill"
+              HorizontalOptions="Fill">
+
+            <ActivityIndicator
+                IsRunning="True"
+                Color="#76B82A"
+                WidthRequest="60"
+                HeightRequest="60"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+
+        </Grid>
     </Grid>
 </ContentPage>

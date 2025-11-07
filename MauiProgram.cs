@@ -23,7 +23,7 @@ public static class MauiProgram
         handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
 #endif
 #if IOS
-        handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
+        handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None; 
 #endif
         });
 

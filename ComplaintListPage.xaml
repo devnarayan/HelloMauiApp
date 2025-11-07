@@ -5,8 +5,8 @@
     x:Class="HelloMauiApp.ComplaintListPage"
     Title="Complaints"
     BackgroundColor="#F5F5F5">
-
-    <CollectionView
+    <Grid>
+        <CollectionView
         x:Name="ComplaintList"
         Margin="10"
         SelectionMode="None"
@@ -40,5 +40,22 @@
                 </Frame>
             </DataTemplate>
         </CollectionView.ItemTemplate>
-    </CollectionView>
+        </CollectionView>
+        <!-- Loader Overlay -->
+        <Grid x:Name="LoaderOverlay"
+          BackgroundColor="#80000000"
+          IsVisible="False"
+          VerticalOptions="Fill"
+          HorizontalOptions="Fill">
+
+            <ActivityIndicator
+            IsRunning="True"
+            Color="#76B82A"
+            WidthRequest="60"
+            HeightRequest="60"
+            VerticalOptions="Center"
+            HorizontalOptions="Center" />
+
+        </Grid>
+    </Grid>
 </ContentPage>

@@ -9,6 +9,8 @@ namespace HelloMauiApp
     [QueryProperty(nameof(StatusId), nameof(StatusId))]
     public partial class ComplaintListPage : ContentPage
     {
+        private void ShowLoader() => LoaderOverlay.IsVisible = true;
+        private void HideLoader() => LoaderOverlay.IsVisible = false;
         public int StatusId { get; set; }
 
         private readonly HttpClient _httpClient = new();
@@ -43,8 +45,10 @@ namespace HelloMauiApp
                 Data.Clear();
                 _hasMoreData = true;
             }
-
-            var token = await SecureStorage.GetAsync("access_token");
+            try
+            {
+                ShowLoader();
+                var token = await SecureStorage.GetAsync("access_token");
             _httpClient.DefaultRequestHeaders.Authorization =
                 new AuthenticationHeaderValue("Bearer", token);
             _httpClient.DefaultRequestHeaders.Remove("x-wp-version");
@@ -97,6 +101,11 @@ namespace HelloMauiApp
             }
 
             _isLoading = false;
+            }
+            finally
+            {
+                HideLoader();
+            }
         }
 
         // Triggered when scrolling near bottom
